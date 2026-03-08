@@ -1,0 +1,105 @@
+INFO:     Started server process [71825]
+INFO:     Waiting for application startup.
+INFO:processor:Starting WorkerPool with 3 workers...
+INFO:processor:Worker 0 started.
+INFO:processor:Worker 1 started.
+INFO:processor:Worker 2 started.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55944 - "WebSocket /subscribe/system.events" [accepted]
+INFO:bus:Added subscription to topic 'system.events'
+INFO:     connection open
+INFO:bus:Published message a524cdb5-a3a4-4f69-b643-b08be10dbbe7 to topic 'system.events' with priority 1
+INFO:     127.0.0.1:55945 - "POST /messages HTTP/1.1" 200 OK
+INFO:processor:Worker 0 picked up msg a524cdb5-a3a4-4f69-b643-b08be10dbbe7 (topic: system.events, priority: 1)
+INFO:processor:[LogProcessor] Processing msg a524cdb5-a3a4-4f69-b643-b08be10dbbe7 | Topic: system.events | Priority: 1 | Payload: {'event': 'user_signup'}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg a524cdb5-a3a4-4f69-b643-b08be10dbbe7...
+INFO:     127.0.0.1:55945 - "PATCH /messages/a524cdb5-a3a4-4f69-b643-b08be10dbbe7 HTTP/1.1" 404 Not Found
+INFO:bus:Routed processed message a524cdb5-a3a4-4f69-b643-b08be10dbbe7 to 1 subscribers
+INFO:     connection closed
+INFO:     127.0.0.1:55957 - "WebSocket /subscribe/system.events" [accepted]
+INFO:bus:Added subscription to topic 'system.events'
+INFO:     connection open
+INFO:bus:Published message 07c0d540-df02-4969-8220-8711d5674053 to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55958 - "POST /messages HTTP/1.1" 200 OK
+INFO:processor:Worker 1 picked up msg 07c0d540-df02-4969-8220-8711d5674053 (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg 07c0d540-df02-4969-8220-8711d5674053 | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 0}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg 07c0d540-df02-4969-8220-8711d5674053...
+INFO:bus:Published message c7cb3d17-8e8c-4974-a25a-0591cfdfe300 to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55958 - "POST /messages HTTP/1.1" 200 OK
+INFO:processor:Worker 2 picked up msg c7cb3d17-8e8c-4974-a25a-0591cfdfe300 (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg c7cb3d17-8e8c-4974-a25a-0591cfdfe300 | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 1}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg c7cb3d17-8e8c-4974-a25a-0591cfdfe300...
+INFO:bus:Published message b8415edb-dc42-403a-a7df-806d1c327c4e to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55958 - "POST /messages HTTP/1.1" 200 OK
+INFO:processor:Worker 0 picked up msg b8415edb-dc42-403a-a7df-806d1c327c4e (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg b8415edb-dc42-403a-a7df-806d1c327c4e | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 2}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg b8415edb-dc42-403a-a7df-806d1c327c4e...
+INFO:bus:Published message 90e96e55-be18-4a40-9b8d-3f0bb8bb7862 to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55958 - "POST /messages HTTP/1.1" 200 OK
+INFO:bus:Published message 176f9143-6c81-416e-9583-626fdae7b3a5 to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55958 - "POST /messages HTTP/1.1" 200 OK
+INFO:bus:Published message a180a87a-b48e-4015-b774-a4d9dfc07483 to topic 'system.events' with priority 1
+INFO:     127.0.0.1:55958 - "POST /messages HTTP/1.1" 200 OK
+INFO:bus:Message a180a87a-b48e-4015-b774-a4d9dfc07483 priority changed to 0
+INFO:     127.0.0.1:55958 - "PATCH /messages/a180a87a-b48e-4015-b774-a4d9dfc07483 HTTP/1.1" 200 OK
+INFO:bus:Routed processed message 07c0d540-df02-4969-8220-8711d5674053 to 2 subscribers
+INFO:server:Client disconnected from topic system.events
+INFO:bus:Routed processed message c7cb3d17-8e8c-4974-a25a-0591cfdfe300 to 1 subscribers
+INFO:bus:Routed processed message b8415edb-dc42-403a-a7df-806d1c327c4e to 1 subscribers
+INFO:processor:Worker 1 picked up msg a180a87a-b48e-4015-b774-a4d9dfc07483 (topic: system.events, priority: 0)
+INFO:processor:[LogProcessor] Processing msg a180a87a-b48e-4015-b774-a4d9dfc07483 | Topic: system.events | Priority: 0 | Payload: {'event': 'user_signup', 'mutated': True}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg a180a87a-b48e-4015-b774-a4d9dfc07483...
+INFO:processor:Worker 0 picked up msg 176f9143-6c81-416e-9583-626fdae7b3a5 (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg 176f9143-6c81-416e-9583-626fdae7b3a5 | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 4}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg 176f9143-6c81-416e-9583-626fdae7b3a5...
+INFO:processor:Worker 2 picked up msg 90e96e55-be18-4a40-9b8d-3f0bb8bb7862 (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg 90e96e55-be18-4a40-9b8d-3f0bb8bb7862 | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 3}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg 90e96e55-be18-4a40-9b8d-3f0bb8bb7862...
+INFO:     connection closed
+INFO:bus:Routed processed message a180a87a-b48e-4015-b774-a4d9dfc07483 to 1 subscribers
+INFO:server:Client disconnected from topic system.events
+INFO:bus:Routed processed message 176f9143-6c81-416e-9583-626fdae7b3a5 to 0 subscribers
+INFO:bus:Routed processed message 90e96e55-be18-4a40-9b8d-3f0bb8bb7862 to 0 subscribers
+INFO:     127.0.0.1:55964 - "WebSocket /subscribe/system.events" [accepted]
+INFO:bus:Added subscription to topic 'system.events'
+INFO:     connection open
+INFO:bus:Published message c168db03-4782-470e-8862-f1726b6d68cd to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55965 - "POST /messages HTTP/1.1" 200 OK
+INFO:processor:Worker 1 picked up msg c168db03-4782-470e-8862-f1726b6d68cd (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg c168db03-4782-470e-8862-f1726b6d68cd | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 0}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg c168db03-4782-470e-8862-f1726b6d68cd...
+INFO:bus:Published message c3e5f112-0753-48de-8a30-40c1ddba1905 to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55965 - "POST /messages HTTP/1.1" 200 OK
+INFO:processor:Worker 0 picked up msg c3e5f112-0753-48de-8a30-40c1ddba1905 (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg c3e5f112-0753-48de-8a30-40c1ddba1905 | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 1}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg c3e5f112-0753-48de-8a30-40c1ddba1905...
+INFO:bus:Published message 3a11dd38-4b00-40fd-9d69-59f8489b3a61 to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55965 - "POST /messages HTTP/1.1" 200 OK
+INFO:processor:Worker 2 picked up msg 3a11dd38-4b00-40fd-9d69-59f8489b3a61 (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg 3a11dd38-4b00-40fd-9d69-59f8489b3a61 | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 2}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg 3a11dd38-4b00-40fd-9d69-59f8489b3a61...
+INFO:bus:Published message e0b0a489-bf27-4db4-a9d8-eba92ad21de7 to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55965 - "POST /messages HTTP/1.1" 200 OK
+INFO:bus:Published message 9b9c5211-c49a-4717-b297-543896da806b to topic 'system.events' with priority 2
+INFO:     127.0.0.1:55965 - "POST /messages HTTP/1.1" 200 OK
+INFO:bus:Published message 9bb60c5f-d043-4a97-aaf8-5db18c7126e5 to topic 'system.events' with priority 1
+INFO:     127.0.0.1:55965 - "POST /messages HTTP/1.1" 200 OK
+INFO:bus:Message 9bb60c5f-d043-4a97-aaf8-5db18c7126e5 priority changed to 0
+INFO:     127.0.0.1:55965 - "PATCH /messages/9bb60c5f-d043-4a97-aaf8-5db18c7126e5 HTTP/1.1" 200 OK
+INFO:bus:Routed processed message c168db03-4782-470e-8862-f1726b6d68cd to 1 subscribers
+INFO:bus:Routed processed message c3e5f112-0753-48de-8a30-40c1ddba1905 to 1 subscribers
+INFO:bus:Routed processed message 3a11dd38-4b00-40fd-9d69-59f8489b3a61 to 1 subscribers
+INFO:processor:Worker 1 picked up msg 9bb60c5f-d043-4a97-aaf8-5db18c7126e5 (topic: system.events, priority: 0)
+INFO:processor:[LogProcessor] Processing msg 9bb60c5f-d043-4a97-aaf8-5db18c7126e5 | Topic: system.events | Priority: 0 | Payload: {'event': 'user_signup', 'mutated': True}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg 9bb60c5f-d043-4a97-aaf8-5db18c7126e5...
+INFO:processor:Worker 2 picked up msg 9b9c5211-c49a-4717-b297-543896da806b (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg 9b9c5211-c49a-4717-b297-543896da806b | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 4}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg 9b9c5211-c49a-4717-b297-543896da806b...
+INFO:processor:Worker 0 picked up msg e0b0a489-bf27-4db4-a9d8-eba92ad21de7 (topic: system.events, priority: 2)
+INFO:processor:[LogProcessor] Processing msg e0b0a489-bf27-4db4-a9d8-eba92ad21de7 | Topic: system.events | Priority: 2 | Payload: {'event': 'filler', 'id': 3}
+INFO:processor:[DelayProcessor] Simulating 2.0s work for msg e0b0a489-bf27-4db4-a9d8-eba92ad21de7...
+INFO:bus:Routed processed message 9bb60c5f-d043-4a97-aaf8-5db18c7126e5 to 1 subscribers
+INFO:bus:Routed processed message 9b9c5211-c49a-4717-b297-543896da806b to 1 subscribers
+INFO:bus:Routed processed message e0b0a489-bf27-4db4-a9d8-eba92ad21de7 to 1 subscribers
+INFO:     connection closed

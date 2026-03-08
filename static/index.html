@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Bus Dashboard</title>
+    <meta name="description" content="Modern dashboard for the Message Bus API — publish, subscribe, lookup, and mutate messages in real time.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+    <!-- ───────── HEADER ───────── -->
+    <header id="dashboard-header">
+        <div class="header-left">
+            <div class="logo-mark"></div>
+            <h1>Message Bus <span class="header-accent">Dashboard</span></h1>
+        </div>
+        <div class="header-stats">
+            <div class="stat-badge stat-workers" id="stat-workers">
+                <span class="stat-icon">⚙</span>
+                <div class="stat-info"><span class="stat-value" id="stat-workers-val">3</span><span class="stat-label">Workers</span></div>
+            </div>
+            <div class="stat-badge stat-pending" id="stat-pending">
+                <span class="stat-icon">◷</span>
+                <div class="stat-info"><span class="stat-value" id="stat-pending-val">0</span><span class="stat-label">Pending</span></div>
+            </div>
+            <div class="stat-badge stat-archived" id="stat-archived">
+                <span class="stat-icon">✓</span>
+                <div class="stat-info"><span class="stat-value" id="stat-value-archived">0</span><span class="stat-label">Archived</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ───────── MAIN GRID ───────── -->
+    <main id="dashboard-grid">
+
+        <!-- ── PUBLISH ── -->
+        <section class="card card-publish" id="card-publish">
+            <div class="card-header">
+                <h2><span class="card-icon">📤</span> Publish Message</h2>
+            </div>
+            <div class="card-body">
+                <label for="pub-topic">Topic</label>
+                <input type="text" id="pub-topic" placeholder="system.events" autocomplete="off">
+
+                <label for="pub-payload">Payload <span class="label-hint">(JSON)</span></label>
+                <textarea id="pub-payload" rows="5" spellcheck="false" placeholder='{"event": "user_signup"}'></textarea>
+
+                <label>Priority</label>
+                <div class="priority-group" id="pub-priority-group">
+                    <label class="priority-option priority-high">
+                        <input type="radio" name="pub-priority" value="0"> <span>HIGH</span>
+                    </label>
+                    <label class="priority-option priority-normal">
+                        <input type="radio" name="pub-priority" value="1" checked> <span>NORMAL</span>
+                    </label>
+                    <label class="priority-option priority-low">
+                        <input type="radio" name="pub-priority" value="2"> <span>LOW</span>
+                    </label>
+                </div>
+
+                <button class="btn btn-publish" id="btn-publish" onclick="publishMessage()">
+                    <span class="btn-text">Publish</span>
+                    <span class="btn-loader" hidden></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ── SUBSCRIBE ── -->
+        <section class="card card-subscribe" id="card-subscribe">
+            <div class="card-header">
+                <h2><span class="card-icon">📡</span> Subscribe to Topic</h2>
+            </div>
+            <div class="card-body">
+                <label for="sub-topic">Topic</label>
+                <div class="input-action-row">
+                    <input type="text" id="sub-topic" placeholder="system.events" autocomplete="off">
+                    <button class="btn btn-connect" id="btn-subscribe" onclick="toggleSubscription()">
+                        <span class="ws-dot" id="ws-dot"></span>
+                        <span id="btn-sub-text">Connect</span>
+                    </button>
+                </div>
+
+                <div class="feed-container" id="sub-feed">
+                    <div class="feed-empty" id="feed-empty">
+                        <span class="feed-empty-icon">📭</span>
+                        <p>No messages yet. Connect to a topic to start receiving.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── LOOKUP ── -->
+        <section class="card card-lookup" id="card-lookup">
+            <div class="card-header">
+                <h2><span class="card-icon">🔍</span> Lookup Message</h2>
+            </div>
+            <div class="card-body">
+                <label for="lookup-id">Message ID</label>
+                <div class="input-action-row">
+                    <input type="text" id="lookup-id" placeholder="paste message ID…" autocomplete="off">
+                    <button class="btn btn-fetch" id="btn-lookup" onclick="lookupMessage()">Fetch</button>
+                </div>
+
+                <div class="lookup-result" id="lookup-result" hidden>
+                    <div class="detail-grid">
+                        <span class="detail-label">ID</span>
+                        <span class="detail-value mono" id="lookup-res-id">—</span>
+
+                        <span class="detail-label">Topic</span>
+                        <span class="detail-value" id="lookup-res-topic">—</span>
+
+                        <span class="detail-label">Status</span>
+                        <span class="detail-value" id="lookup-res-status">—</span>
+
+                        <span class="detail-label">Priority</span>
+                        <span class="detail-value" id="lookup-res-priority">—</span>
+
+                        <span class="detail-label">Created</span>
+                        <span class="detail-value" id="lookup-res-created">—</span>
+
+                        <span class="detail-label">Updated</span>
+                        <span class="detail-value" id="lookup-res-updated">—</span>
+                    </div>
+                    <label class="detail-payload-label">Payload</label>
+                    <pre class="detail-payload" id="lookup-res-payload">{}</pre>
+                </div>
+
+                <div class="lookup-error" id="lookup-error" hidden></div>
+            </div>
+        </section>
+
+        <!-- ── MUTATE ── -->
+        <section class="card card-mutate" id="card-mutate">
+            <div class="card-header">
+                <h2><span class="card-icon">✏️</span> Mutate Message</h2>
+            </div>
+            <div class="card-body">
+                <label for="mut-id">Message ID</label>
+                <input type="text" id="mut-id" placeholder="paste message ID…" autocomplete="off">
+
+                <label for="mut-payload">New Payload <span class="label-hint">(JSON, optional)</span></label>
+                <textarea id="mut-payload" rows="3" spellcheck="false" placeholder='{"event": "user_signup", "mutated": true}'></textarea>
+
+                <label for="mut-priority">New Priority <span class="label-hint">(optional)</span></label>
+                <select id="mut-priority">
+                    <option value="">— keep current —</option>
+                    <option value="0">HIGH (0)</option>
+                    <option value="1">NORMAL (1)</option>
+                    <option value="2">LOW (2)</option>
+                </select>
+
+                <button class="btn btn-mutate" id="btn-mutate" onclick="mutateMessage()">
+                    <span class="btn-text">Patch</span>
+                    <span class="btn-loader" hidden></span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ───────── ACTIVITY LOG ───────── -->
+    <footer id="activity-log">
+        <div class="log-header">
+            <h3><span class="card-icon">📋</span> Activity Log</h3>
+            <button class="btn-clear" id="btn-clear-log" onclick="clearLog()">Clear</button>
+        </div>
+        <div class="log-entries" id="log-entries">
+            <div class="log-entry log-info log-welcome">
+                <span class="log-time">—</span>
+                <span class="log-msg">Dashboard loaded. Ready to interact with Message Bus API.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ───────── TOAST ───────── -->
+    <div id="toast-container"></div>
+
+    <script src="/static/index.js"></script>
+</body>
+</html>
